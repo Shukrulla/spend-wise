@@ -1,5 +1,5 @@
-const STATIC_CACHE = "fintrack-static-v3";
-const DYNAMIC_CACHE = "fintrack-dynamic-v1";
+const STATIC_CACHE = "spendwise-static-v1";
+const DYNAMIC_CACHE = "spendwise-dynamic-v1";
 
 const STATIC_ASSETS = [
   "./index.html",

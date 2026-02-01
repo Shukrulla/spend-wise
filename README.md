@@ -1,4 +1,4 @@
-# Finance Tracker PWA
+# Spend Wise
 
 A minimal personal finance tracker built as a Progressive Web App with offline support and native device features.
 
@@ -31,4 +31,4 @@ A minimal personal finance tracker built as a Progressive Web App with offline s
 
 ## Deployment
 - Host on Netlify or Vercel (HTTPS required for PWA)
-# spenda
+

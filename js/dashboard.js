@@ -36,7 +36,7 @@ function renderDashboard() {
       container.innerHTML = `
         <section class="flex items-center justify-between mb-6">
           <div>
-            <h1 class="text-xl font-semibold">Finance</h1>
+            <h1 class="text-xl font-semibold">Spend Wise</h1>
             <p class="text-sm text-slate-400">${currentMonth} overview</p>
           </div>
           <button
@@ -103,36 +103,32 @@ function renderDashboard() {
             </button>
           </div>
           <div class="space-y-2">
-            ${
-              recent.length
-                ? recent
-                    .map(
-                      (tx) => `
+            ${recent.length
+          ? recent
+            .map(
+              (tx) => `
                         <div class="flex items-center justify-between bg-slate-950/50 rounded-2xl px-3 py-2">
                           <div class="flex items-center gap-3">
                             <div class="h-9 w-9 rounded-2xl bg-slate-800 flex items-center justify-center text-sm">
-                              <i class="ph ${
-                                tx.type === "income"
-                                  ? "ph-arrow-up-right"
-                                  : window.CATEGORY_ICONS?.[tx.category] || "ph-arrow-down-right"
-                              }"></i>
+                              <i class="ph ${tx.type === "income"
+                  ? "ph-arrow-up-right"
+                  : window.CATEGORY_ICONS?.[tx.category] || "ph-arrow-down-right"
+                }"></i>
                             </div>
                             <div>
-                              <p class="text-sm">${tx.category || "Income"}${
-                        tx.note ? ` • ${tx.note}` : ""
-                      }</p>
+                              <p class="text-sm">${tx.category || "Income"}${tx.note ? ` • ${tx.note}` : ""
+                }</p>
                               <p class="text-xs text-slate-400">${tx.date || ""}</p>
                             </div>
                           </div>
-                          <span class="text-sm ${
-                            tx.type === "income" ? "text-emerald-400" : "text-rose-400"
-                          }">$${Number(tx.amount || 0).toFixed(2)}</span>
+                          <span class="text-sm ${tx.type === "income" ? "text-emerald-400" : "text-rose-400"
+                }">$${Number(tx.amount || 0).toFixed(2)}</span>
                         </div>
                       `
-                    )
-                    .join("")
-                : `<p class="text-sm text-slate-400">No transactions yet.</p>`
-            }
+            )
+            .join("")
+          : `<p class="text-sm text-slate-400">No transactions yet.</p>`
+        }
           </div>
         </section>
       `;
@@ -170,7 +166,7 @@ function renderDashboard() {
         if (navigator.share) {
           navigator
             .share({
-              title: "Finance Tracker",
+              title: "Spend Wise",
               text
             })
             .then(() => showToast("Summary shared"))
@@ -243,9 +239,8 @@ function drawExpenseChart(transactions) {
     .map(
       (category) => `
         <div class="flex items-center gap-2">
-          <span class="inline-block w-3 h-3 rounded" style="background:${
-            CATEGORY_COLORS[category] || "#94a3b8"
-          }"></span>
+          <span class="inline-block w-3 h-3 rounded" style="background:${CATEGORY_COLORS[category] || "#94a3b8"
+        }"></span>
           <span>${category}</span>
         </div>
       `
