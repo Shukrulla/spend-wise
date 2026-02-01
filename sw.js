@@ -1,4 +1,4 @@
-const STATIC_CACHE = "fintrack-static-v2";
+const STATIC_CACHE = "fintrack-static-v3";
 const DYNAMIC_CACHE = "fintrack-dynamic-v1";
 
 const STATIC_ASSETS = [
@@ -12,7 +12,8 @@ const STATIC_ASSETS = [
   "./js/vibration.js",
   "./manifest.json",
   "./assets/icons/icon-192.png",
-  "./assets/icons/icon-512.png"
+  "./assets/icons/icon-512.png",
+  "./assets/icons/favicon.ico"
 ];
 
 self.addEventListener("install", (event) => {
