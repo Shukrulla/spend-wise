@@ -5,6 +5,21 @@ if ("Notification" in window) {
   notificationPermission = Notification.permission || "default";
 }
 
+function sendNotification(title, body) {
+  if (notificationPermission !== "granted") return;
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.ready
+      .then((registration) => registration.showNotification(title, { body }))
+      .catch(() => {
+        new Notification(title, { body });
+      });
+    return;
+  }
+
+  new Notification(title, { body });
+}
+
 function requestNotificationPermission() {
   if (!("Notification" in window)) return Promise.resolve("unsupported");
   return Notification.requestPermission().then((permission) => {
@@ -40,9 +55,10 @@ function checkBudgetAlerts() {
         const percent = Math.round((spent / limit) * 100);
 
         if (percent >= 80 && !notifiedCategories.has(budget.category)) {
-          new Notification("Budget Alert", {
-            body: `${budget.category}: You've reached ${percent}% of your limit`
-          });
+          sendNotification(
+            "Budget Alert",
+            `${budget.category}: You've reached ${percent}% of your limit`
+          );
           notifiedCategories.add(budget.category);
         }
       });
@@ -52,3 +68,4 @@ function checkBudgetAlerts() {
 
 window.checkBudgetAlerts = checkBudgetAlerts;
 window.requestNotificationPermission = requestNotificationPermission;
+window.sendNotification = sendNotification;

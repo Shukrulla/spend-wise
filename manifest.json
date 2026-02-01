@@ -1,6 +1,6 @@
 {
-  "name": "Finance Tracker",
-  "short_name": "FinTrack",
+  "name": "Spenda - Finance Tracker",
+  "short_name": "Spenda",
   "start_url": "./index.html",
   "display": "standalone",
   "theme_color": "#1e293b",
