@@ -91,13 +91,13 @@ function renderBudgets() {
 
         <section class="space-y-4">
           ${categories
-            .map((category) => {
-              const limit = Number(budgetMap.get(category) || 0);
-              const spent = spentByCategory[category] || 0;
-              const percent = limit ? Math.min((spent / limit) * 100, 100) : 0;
-              const color = BUDGET_COLORS[category] || "from-slate-300 to-slate-200";
+          .map((category) => {
+            const limit = Number(budgetMap.get(category) || 0);
+            const spent = spentByCategory[category] || 0;
+            const percent = limit ? Math.min((spent / limit) * 100, 100) : 0;
+            const color = BUDGET_COLORS[category] || "from-slate-300 to-slate-200";
 
-              return `
+            return `
                 <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4">
                   <div class="flex items-center justify-between mb-3">
                     <div>
@@ -144,8 +144,8 @@ function renderBudgets() {
                   </div>
                 </div>
               `;
-            })
-            .join("")}
+          })
+          .join("")}
         </section>
       `;
 
@@ -163,8 +163,8 @@ function renderBudgets() {
           const inputRow = container.querySelector(`[data-input="${category}"] input`);
           const limit = Number(inputRow.value);
           if (!limit || limit <= 0) return;
+          window.vibration.vibrate();
           setBudget(category, limit).then(() => {
-            window.vibration.vibrate();
             renderBudgets();
             requestNotificationPermission().then(() => {
               checkBudgetAlerts();

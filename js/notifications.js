@@ -8,16 +8,27 @@ if ("Notification" in window) {
 function sendNotification(title, body) {
   if (notificationPermission !== "granted") return;
 
+  const options = {
+    body,
+    icon: "./assets/icons/icon-192.png",
+    badge: "./assets/icons/icon-192.png",
+    vibrate: [100, 50, 100],
+    data: {
+      dateOfArrival: Date.now(),
+      primaryKey: 1
+    }
+  };
+
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.ready
-      .then((registration) => registration.showNotification(title, { body }))
+      .then((registration) => registration.showNotification(title, options))
       .catch(() => {
-        new Notification(title, { body });
+        new Notification(title, options);
       });
     return;
   }
 
-  new Notification(title, { body });
+  new Notification(title, options);
 }
 
 function requestNotificationPermission() {

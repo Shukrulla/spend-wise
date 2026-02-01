@@ -81,31 +81,27 @@ function renderTransactions() {
           <span class="text-xs text-slate-400">${sorted.length} items</span>
         </div>
         <div class="space-y-2 max-h-[50vh] overflow-y-auto" id="transactions-list">
-          ${
-            sorted.length
-              ? sorted
-                  .map(
-                    (tx) => `
+          ${sorted.length
+        ? sorted
+          .map(
+            (tx) => `
                       <div class="flex items-center justify-between bg-slate-950/50 rounded-2xl px-3 py-2">
                         <div class="flex items-center gap-3">
                           <div class="h-9 w-9 rounded-2xl bg-slate-800 flex items-center justify-center text-sm">
-                            <i class="ph ${
-                              tx.type === "income"
-                                ? "ph-arrow-up-right"
-                                : window.CATEGORY_ICONS?.[tx.category] || "ph-receipt"
-                            }"></i>
+                            <i class="ph ${tx.type === "income"
+                ? "ph-arrow-up-right"
+                : window.CATEGORY_ICONS?.[tx.category] || "ph-receipt"
+              }"></i>
                           </div>
                           <div>
-                            <p class="text-sm">${tx.category || "Income"}${
-                      tx.note ? ` • ${tx.note}` : ""
-                    }</p>
+                            <p class="text-sm">${tx.category || "Income"}${tx.note ? ` • ${tx.note}` : ""
+              }</p>
                             <p class="text-xs text-slate-400">${tx.date || ""}</p>
                           </div>
                         </div>
                         <div class="flex items-center gap-3">
-                          <span class="text-sm ${
-                            tx.type === "income" ? "text-emerald-400" : "text-rose-400"
-                          }">$${Number(tx.amount || 0).toFixed(2)}</span>
+                          <span class="text-sm ${tx.type === "income" ? "text-emerald-400" : "text-rose-400"
+              }">$${Number(tx.amount || 0).toFixed(2)}</span>
                           <button
                             class="delete-tx text-sm text-rose-400"
                             data-id="${tx.id}"
@@ -116,10 +112,10 @@ function renderTransactions() {
                         </div>
                       </div>
                     `
-                  )
-                  .join("")
-              : `<p class="text-sm text-slate-400">No transactions yet.</p>`
-          }
+          )
+          .join("")
+        : `<p class="text-sm text-slate-400">No transactions yet.</p>`
+      }
         </div>
       </section>
     `;
@@ -168,6 +164,8 @@ function renderTransactions() {
         return;
       }
 
+      window.vibration.vibrate();
+
       addTransaction({
         amount,
         type,
@@ -175,7 +173,6 @@ function renderTransactions() {
         note,
         date
       }).then(() => {
-        window.vibration.vibrate();
         renderTransactions();
         requestNotificationPermission().then(() => {
           checkBudgetAlerts();
@@ -187,8 +184,8 @@ function renderTransactions() {
       const button = event.target.closest(".delete-tx");
       if (!button) return;
       const id = Number(button.dataset.id);
+      window.vibration.vibrate();
       deleteTransaction(id).then(() => {
-        window.vibration.vibrate();
         renderTransactions();
         requestNotificationPermission().then(() => {
           checkBudgetAlerts();

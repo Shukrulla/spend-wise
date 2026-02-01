@@ -1,4 +1,4 @@
-const STATIC_CACHE = "fintrack-static-v1";
+const STATIC_CACHE = "fintrack-static-v2";
 const DYNAMIC_CACHE = "fintrack-dynamic-v1";
 
 const STATIC_ASSETS = [
