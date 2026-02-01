@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e293b" />
+    <link rel="manifest" href="manifest.json" />
+    <title>Finance Tracker</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: "Sora", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-950 text-slate-100 min-h-screen">
+    <div class="pointer-events-none fixed inset-0">
+      <div class="absolute -top-32 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl"></div>
+      <div class="absolute top-40 -left-20 h-56 w-56 rounded-full bg-violet-500/10 blur-3xl"></div>
+    </div>
+    <div
+      id="offline-banner"
+      class="hidden fixed top-0 left-0 right-0 z-50 bg-amber-500 text-slate-900 text-center text-sm py-2"
+    >
+      You are offline. All features still work.
+    </div>
+
+    <main class="relative px-4 pt-8 pb-28 max-w-xl mx-auto">
+      <div id="view-dashboard"></div>
+      <div id="view-transactions" class="hidden"></div>
+      <div id="view-budgets" class="hidden"></div>
+    </main>
+
+    <div
+      id="toast"
+      class="fixed bottom-24 left-1/2 z-50 hidden -translate-x-1/2 rounded-full bg-slate-800/90 border border-slate-700 px-4 py-2 text-xs text-slate-100"
+    ></div>
+
+    <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0">
+      <div class="max-w-xl mx-auto px-4 pb-4">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl shadow-lg backdrop-blur grid grid-cols-3">
+          <button
+            class="nav-btn py-3 text-xs flex flex-col items-center gap-1 text-emerald-400"
+            data-view="dashboard"
+          >
+            <i class="ph ph-house text-lg"></i>
+            Dashboard
+          </button>
+          <button
+            class="nav-btn py-3 text-xs flex flex-col items-center gap-1 text-slate-500"
+            data-view="transactions"
+          >
+            <i class="ph ph-arrows-left-right text-lg"></i>
+            Transactions
+          </button>
+          <button
+            class="nav-btn py-3 text-xs flex flex-col items-center gap-1 text-slate-500"
+            data-view="budgets"
+          >
+            <i class="ph ph-currency-circle-dollar text-lg"></i>
+            Budgets
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <script src="js/db.js" defer></script>
+    <script src="js/vibration.js" defer></script>
+    <script src="js/notifications.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/transactions.js" defer></script>
+    <script src="js/budgets.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
